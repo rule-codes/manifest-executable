@@ -1,0 +1,61 @@
+// swift-tools-version: 6.4
+
+import PackageDescription
+
+let package = Package(
+    name: "manifest-executable",
+    platforms: [
+        .macOS(.v27),
+        .iOS(.v27),
+        .tvOS(.v27),
+        .watchOS(.v27),
+        .visionOS(.v27),
+    ],
+    products: [
+        .library(name: "Manifest Executable", targets: ["Manifest Executable"])
+    ],
+    dependencies: [
+        .package(url: "https://github.com/rule-codes/manifest", branch: "main", traits: ["Parser"]),
+        .package(url: "https://github.com/rule-codes/package", branch: "main"),
+        .package(url: "https://github.com/rule-codes/spm-standard", branch: "main"),
+        .package(url: "https://github.com/rule-codes/file-system", branch: "main"),
+        .package(url: "https://github.com/rule-codes/process", branch: "main"),
+    ],
+    targets: [
+        .target(
+            name: "Manifest Executable",
+            dependencies: [
+                .product(name: "Manifest", package: "manifest"),
+                .product(name: "Package", package: "package"),
+                .product(name: "SPM Standard", package: "spm-standard"),
+                .product(name: "File System", package: "file-system"),
+                .product(name: "Process", package: "process"),
+            ]
+        ),
+        .testTarget(
+            name: "Manifest Executable Tests",
+            dependencies: [
+                .target(name: "Manifest Executable"),
+                .product(name: "File System", package: "file-system"),
+                .product(name: "SPM Standard", package: "spm-standard"),
+            ]
+        ),
+    ],
+    swiftLanguageModes: [.v6]
+)
+
+for target in package.targets where ![.system, .binary, .plugin, .macro].contains(target.type) {
+    let ecosystem: [SwiftSetting] = [
+        .strictMemorySafety(),
+        .enableUpcomingFeature("ExistentialAny"),
+        .enableUpcomingFeature("InternalImportsByDefault"),
+        .enableUpcomingFeature("MemberImportVisibility"),
+        .enableUpcomingFeature("NonisolatedNonsendingByDefault"),
+        .enableExperimentalFeature("Lifetimes"),
+        .enableUpcomingFeature("InferIsolatedConformances"),
+    ]
+
+    let package: [SwiftSetting] = []
+
+    target.swiftSettings = (target.swiftSettings ?? []) + ecosystem + package
+}
