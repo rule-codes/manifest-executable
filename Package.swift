@@ -18,7 +18,8 @@ let package = Package(
         .package(url: "https://github.com/rule-codes/manifest", branch: "main", traits: ["Parser"]),
         .package(url: "https://github.com/rule-codes/package", branch: "main"),
         .package(url: "https://github.com/rule-codes/package-manager", branch: "main"),
-        .package(url: "https://github.com/rule-codes/uri-standard", branch: "main"),
+        .package(url: "https://github.com/rule-codes/uri", branch: "main"),
+        .package(url: "https://github.com/rule-codes/ietf-rfc-3986", branch: "main"),
         .package(url: "https://github.com/rule-codes/file-system", branch: "main"),
         .package(url: "https://github.com/rule-codes/process", branch: "main"),
     ],
@@ -29,7 +30,7 @@ let package = Package(
                 .product(name: "Manifest", package: "manifest"),
                 .product(name: "Package", package: "package"),
                 .product(name: "Package Manager Model", package: "package-manager"),
-                .product(name: "URI Standard", package: "uri-standard"),
+                .product(name: "URI", package: "uri"),
                 .product(name: "File System", package: "file-system"),
                 .product(name: "Process", package: "process"),
             ]
@@ -40,7 +41,7 @@ let package = Package(
                 .target(name: "Manifest Executable"),
                 .product(name: "File System", package: "file-system"),
                 .product(name: "Package Manager Model", package: "package-manager"),
-                .product(name: "URI Standard Library Integration", package: "uri-standard"),
+                .product(name: "RFC 3986 Standard Library Integration", package: "ietf-rfc-3986"),
             ]
         ),
     ],

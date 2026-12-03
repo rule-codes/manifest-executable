@@ -2,7 +2,7 @@ internal import File_System
 public import Manifest
 internal import Package
 internal import Package_Manager_Model
-internal import URI_Standard
+internal import URI
 
 extension Manifest.Executable {
 

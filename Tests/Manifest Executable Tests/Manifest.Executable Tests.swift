@@ -1,6 +1,6 @@
 import Package_Manager_Model
 import Testing
-import URI_Standard_Library_Integration
+import RFC_3986_Standard_Library_Integration
 
 @testable import Manifest_Executable
 
