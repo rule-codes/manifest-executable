@@ -1,7 +1,7 @@
 public import File_System
 public import Manifest
 public import Package
-public import SPM_Standard
+public import Package_Manager_Model
 
 extension Manifest.Executable {
 

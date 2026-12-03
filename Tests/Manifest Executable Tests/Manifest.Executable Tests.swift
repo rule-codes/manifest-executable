@@ -1,5 +1,6 @@
-import SPM_Standard
+import Package_Manager_Model
 import Testing
+import URI_Standard_Library_Integration
 
 @testable import Manifest_Executable
 

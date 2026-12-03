@@ -1,7 +1,8 @@
 internal import File_System
 public import Manifest
 internal import Package
-internal import SPM_Standard
+internal import Package_Manager_Model
+internal import URI_Standard
 
 extension Manifest.Executable {
 
