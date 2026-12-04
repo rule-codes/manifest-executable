@@ -198,8 +198,8 @@ extension Manifest.Executable.Materializer {
         _ range: Version.Range<Version.Semantic>,
         of package: Swift.String
     ) throws(Manifest.Executable.Error) -> Swift.String {
-        guard case .inclusive(let lower) = range.lowerBound,
-            case .exclusive(let upper) = range.upperBound
+        guard case .inclusive(let lower) = range.lower,
+            case .exclusive(let upper) = range.upper
         else {
             throw .materializationFailed(
                 reason: "dependency `\(package)` needs a range with an inclusive lower and an exclusive upper bound"

@@ -252,8 +252,8 @@ extension `Manifest.Executable Tests`.Test.`Render Package Swift` {
     @Test
     func `closed range dep fails materialization`() {
         let range = Version.Range<Version.Semantic>(
-            lowerBound: .inclusive(Version.Semantic(major: 602, minor: 0, patch: 0)),
-            upperBound: .inclusive(Version.Semantic(major: 603, minor: 0, patch: 0))
+            lower: .inclusive(Version.Semantic(major: 602, minor: 0, patch: 0)),
+            upper: .inclusive(Version.Semantic(major: 603, minor: 0, patch: 0))
         )
         let configuration = Self.makeConfiguration(
             source: .url("https://github.com/swiftlang/swift-syntax.git", .range(range))
