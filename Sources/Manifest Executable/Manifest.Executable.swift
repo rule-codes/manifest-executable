@@ -17,7 +17,7 @@ extension Manifest.Executable {
         let invocation: [Swift.String] =
             [
                 "swift", "run", "--package-path", configuration.evalRoot.string,
-                configuration.executableName,
+                configuration.name,
             ]
             + configuration.arguments
         let spawnConfiguration = Process.Spawn.Configuration(
@@ -30,7 +30,7 @@ extension Manifest.Executable {
             status = try Process.Spawn.run(spawnConfiguration).status
         } catch {
             throw .spawnFailed(
-                consumerPackageRoot: configuration.consumerPackageRoot,
+                consumerPackageRoot: configuration.root,
                 description: "\(error)"
             )
         }

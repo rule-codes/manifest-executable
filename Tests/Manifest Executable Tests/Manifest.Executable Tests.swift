@@ -112,10 +112,10 @@ extension `Manifest.Executable Tests`.Test.`Render Package Swift` {
     @Test
     func `url-from dep emits unchanged`() throws {
         let configuration = Manifest.Executable.Configuration(
-            consumerPackageRoot: File.Path("/tmp/swift-foo"),
-            consumerSourcePath: File.Path("/tmp/swift-foo/Lint.swift"),
+            root: File.Path("/tmp/swift-foo"),
+            source: File.Path("/tmp/swift-foo/Lint.swift"),
             evalRoot: File.Path("/tmp/swift-foo/.swift-lint/eval"),
-            executableName: "Lint",
+            name: "Lint",
             dependencies: [
                 Package.Dependency(
                     source: .url(
@@ -143,10 +143,10 @@ extension `Manifest.Executable Tests`.Test.`Render Package Swift` {
     @Test
     func `url-range dep emits half-open range form`() throws {
         let configuration = Manifest.Executable.Configuration(
-            consumerPackageRoot: File.Path("/tmp/swift-foo"),
-            consumerSourcePath: File.Path("/tmp/swift-foo/Lint.swift"),
+            root: File.Path("/tmp/swift-foo"),
+            source: File.Path("/tmp/swift-foo/Lint.swift"),
             evalRoot: File.Path("/tmp/swift-foo/.swift-lint/eval"),
-            executableName: "Lint",
+            name: "Lint",
             dependencies: [
                 Package.Dependency(
                     source: .url(
@@ -174,10 +174,10 @@ extension `Manifest.Executable Tests`.Test.`Render Package Swift` {
     @Test
     func `ecosystemSettings nil omits trailing for-loop`() throws {
         let configuration = Manifest.Executable.Configuration(
-            consumerPackageRoot: File.Path("/tmp/swift-foo"),
-            consumerSourcePath: File.Path("/tmp/swift-foo/Lint.swift"),
+            root: File.Path("/tmp/swift-foo"),
+            source: File.Path("/tmp/swift-foo/Lint.swift"),
             evalRoot: File.Path("/tmp/swift-foo/.swift-lint/eval"),
-            executableName: "Lint",
+            name: "Lint",
             dependencies: [],
             platforms: [".macOS(.v27)"],
             swiftLanguageModes: [".v6"],
@@ -193,10 +193,10 @@ extension `Manifest.Executable Tests`.Test.`Render Package Swift` {
     @Test
     func `ecosystemSettings non-empty emits trailing for-loop with settings`() throws {
         let configuration = Manifest.Executable.Configuration(
-            consumerPackageRoot: File.Path("/tmp/swift-foo"),
-            consumerSourcePath: File.Path("/tmp/swift-foo/Lint.swift"),
+            root: File.Path("/tmp/swift-foo"),
+            source: File.Path("/tmp/swift-foo/Lint.swift"),
             evalRoot: File.Path("/tmp/swift-foo/.swift-lint/eval"),
-            executableName: "Lint",
+            name: "Lint",
             dependencies: [],
             platforms: [".macOS(.v27)"],
             swiftLanguageModes: [".v6"],
@@ -270,10 +270,10 @@ extension `Manifest.Executable Tests`.Test.`Render Package Swift` {
         source: Package.Dependency.Source
     ) -> Manifest.Executable.Configuration {
         Manifest.Executable.Configuration(
-            consumerPackageRoot: File.Path("/tmp/swift-foo"),
-            consumerSourcePath: File.Path("/tmp/swift-foo/Lint.swift"),
+            root: File.Path("/tmp/swift-foo"),
+            source: File.Path("/tmp/swift-foo/Lint.swift"),
             evalRoot: File.Path("/tmp/swift-foo/.swift-lint/eval"),
-            executableName: "Lint",
+            name: "Lint",
             dependencies: [
                 Package.Dependency(source: source, name: "lib", products: ["Lib"])
             ],
@@ -288,10 +288,10 @@ extension `Manifest.Executable Tests`.Test.`Render Package Swift` {
 
     fileprivate static func makeFixtureConfiguration() throws -> Manifest.Executable.Configuration {
         Manifest.Executable.Configuration(
-            consumerPackageRoot: File.Path("/tmp/swift-foo"),
-            consumerSourcePath: File.Path("/tmp/swift-foo/Lint.swift"),
+            root: File.Path("/tmp/swift-foo"),
+            source: File.Path("/tmp/swift-foo/Lint.swift"),
             evalRoot: File.Path("/tmp/swift-foo/.swift-lint/eval"),
-            executableName: "Lint",
+            name: "Lint",
             dependencies: [
                 Package.Dependency(
                     source: .path("../../swift-primitives-linter-rules"),
