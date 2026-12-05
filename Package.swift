@@ -41,7 +41,7 @@ let package = Package(
                 .target(name: "Manifest Executable"),
                 .product(name: "File System", package: "file-system"),
                 .product(name: "Package Manager Model", package: "package-manager"),
-                .product(name: "RFC 3986 Standard Library Integration", package: "ietf-rfc-3986"),
+                .product(name: "IETF RFC 3986", package: "ietf-rfc-3986"),
             ]
         ),
     ],

@@ -1,5 +1,5 @@
 import Package_Manager_Model
-import RFC_3986_Standard_Library_Integration
+import IETF_RFC_3986
 import Testing
 
 @testable import Manifest_Executable
@@ -119,7 +119,7 @@ extension `Manifest.Executable Tests`.Test.`Render Package Swift` {
             dependencies: [
                 Package.Dependency(
                     source: .url(
-                        "https://github.com/apple/swift-argument-parser.git",
+                        try IETF.RFC.`3986`.URI("https://github.com/apple/swift-argument-parser.git"),
                         from: Version.Semantic(major: 1, minor: 5, patch: 0)
                     ),
                     name: "swift-argument-parser",
@@ -150,7 +150,7 @@ extension `Manifest.Executable Tests`.Test.`Render Package Swift` {
             dependencies: [
                 Package.Dependency(
                     source: .url(
-                        "https://github.com/swiftlang/swift-syntax.git",
+                        try IETF.RFC.`3986`.URI("https://github.com/swiftlang/swift-syntax.git"),
                         .range(Version.Range(Version.Semantic(major: 602, minor: 0, patch: 0)..<Version.Semantic(major: 603, minor: 0, patch: 0)))
                     ),
                     name: "swift-syntax",
@@ -256,7 +256,7 @@ extension `Manifest.Executable Tests`.Test.`Render Package Swift` {
             upper: .inclusive(Version.Semantic(major: 603, minor: 0, patch: 0))
         )
         let configuration = Self.makeConfiguration(
-            source: .url("https://github.com/swiftlang/swift-syntax.git", .range(range))
+            source: .url(IETF.RFC.`3986`.URI(unchecked: "https://github.com/swiftlang/swift-syntax.git"), .range(range))
         )
         #expect {
             try Manifest.Executable.Materializer.renderPackageSwift(configuration: configuration)
