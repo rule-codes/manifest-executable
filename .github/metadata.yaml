@@ -1,5 +1,0 @@
-description: "Builds and runs a configuration manifest as an executable through SwiftPM."
-homepage: "https://rule.codes"
-readme:
-  family: E
-class: composition
