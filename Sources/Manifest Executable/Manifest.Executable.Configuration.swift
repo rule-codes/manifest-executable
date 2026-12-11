@@ -7,15 +7,12 @@ extension Manifest.Executable {
 
     public struct Configuration: Swift.Sendable {
 
-        /// The root of the consumer's package.
         public let root: File.Path
 
-        /// The consumer's manifest source file.
         public let source: File.Path
 
         public let evalRoot: File.Path
 
-        /// The name of the executable, its target and its product.
         public let name: Swift.String
 
         public let dependencies: [Package.Dependency]
