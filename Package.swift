@@ -18,6 +18,7 @@ let package = Package(
         .package(url: "https://github.com/rule-codes/manifest", branch: "main", traits: ["Parser"]),
         .package(url: "https://github.com/rule-codes/package", branch: "main"),
         .package(url: "https://github.com/rule-codes/package-manager", branch: "main"),
+        .package(url: "https://github.com/rule-codes/path", branch: "main"),
         .package(url: "https://github.com/rule-codes/uri", branch: "main"),
         .package(url: "https://github.com/rule-codes/ietf-rfc-3986", branch: "main"),
         .package(url: "https://github.com/rule-codes/file-system", branch: "main"),
@@ -41,6 +42,7 @@ let package = Package(
                 .target(name: "Manifest Executable"),
                 .product(name: "File System", package: "file-system"),
                 .product(name: "Package Manager Model", package: "package-manager"),
+                .product(name: "Path", package: "path"),
                 .product(name: "IETF RFC 3986", package: "ietf-rfc-3986"),
             ]
         ),

@@ -1,5 +1,6 @@
 import IETF_RFC_3986
 import Package_Manager_Model
+import Path
 import Testing
 
 @testable import Manifest_Executable

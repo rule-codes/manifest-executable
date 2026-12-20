@@ -79,7 +79,7 @@ extension Manifest.Executable.Materializer {
             switch dep.source {
             case .path(let path):
                 let resolvedPath: Swift.String = try Self.resolve(
-                    path,
+                    path.description,
                     relativeTo: evalRelativeToConsumer
                 )
                 lines.append("        .package(path: \"\(resolvedPath)\"),")
