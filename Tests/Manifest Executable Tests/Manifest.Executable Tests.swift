@@ -1,3 +1,4 @@
+import Git
 import IETF_RFC_3986
 import Package_Manager_Model
 import Path
@@ -59,15 +60,6 @@ extension `Manifest.Executable Tests`.Test.Resolve {
     func `dot self-reference returns root prefix verbatim`() throws {
         let result: Swift.String = try Manifest.Executable.Materializer.resolve(
             ".",
-            relativeTo: "../.."
-        )
-        #expect(result == "../..")
-    }
-
-    @Test
-    func `empty self-reference returns root prefix verbatim`() throws {
-        let result: Swift.String = try Manifest.Executable.Materializer.resolve(
-            "",
             relativeTo: "../.."
         )
         #expect(result == "../..")
@@ -238,9 +230,9 @@ extension `Manifest.Executable Tests`.Test.`Render Package Swift` {
     }
 
     @Test
-    func `registry dep pinned to a revision fails materialization`() {
+    func `registry dep pinned to a revision fails materialization`() throws {
         let configuration = Self.makeConfiguration(
-            source: .registry(Package.Identity(scope: "example", name: "lib"), .revision("abc123"))
+            source: .registry(Package.Identity(scope: "example", name: "lib"), .revision(try Git.Object.ID("abc1230000000000000000000000000000000000")))
         )
         #expect {
             try Manifest.Executable.Materializer.renderPackageSwift(configuration: configuration)

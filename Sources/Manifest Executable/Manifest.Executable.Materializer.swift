@@ -79,13 +79,13 @@ extension Manifest.Executable.Materializer {
             switch dep.source {
             case .path(let path):
                 let resolvedPath: Swift.String = try Self.resolve(
-                    path.description,
+                    path,
                     relativeTo: evalRelativeToConsumer
                 )
                 lines.append("        .package(path: \"\(resolvedPath)\"),")
 
             case .url(let url, let requirement):
-                lines.append(try Self.render(url: url.value, requirement: requirement))
+                lines.append(try Self.render(url: url, requirement: requirement))
 
             case .registry(let identity, let requirement):
                 lines.append(try Self.render(registry: identity, requirement: requirement))
@@ -137,31 +137,31 @@ extension Manifest.Executable.Materializer {
     }
 
     fileprivate static func render(
-        url: Swift.String,
+        url: URI,
         requirement: Package.Requirement
     ) throws(Manifest.Executable.Error) -> Swift.String {
         switch requirement {
         case .from(let version):
-            return "        .package(url: \"\(url)\", from: \"\(version)\"),"
+            return "        .package(url: \"\(url.value)\", from: \"\(version)\"),"
 
         case .upToNextMajor(from: let version):
-            return "        .package(url: \"\(url)\", .upToNextMajor(from: \"\(version)\")),"
+            return "        .package(url: \"\(url.value)\", .upToNextMajor(from: \"\(version)\")),"
 
         case .upToNextMinor(from: let version):
-            return "        .package(url: \"\(url)\", .upToNextMinor(from: \"\(version)\")),"
+            return "        .package(url: \"\(url.value)\", .upToNextMinor(from: \"\(version)\")),"
 
         case .range(let range):
-            let bounds: Swift.String = try Self.rangeLiteral(range, of: url)
-            return "        .package(url: \"\(url)\", \(bounds)),"
+            let bounds: Swift.String = try Self.rangeLiteral(range, of: url.value)
+            return "        .package(url: \"\(url.value)\", \(bounds)),"
 
         case .exact(let version):
-            return "        .package(url: \"\(url)\", exact: \"\(version)\"),"
+            return "        .package(url: \"\(url.value)\", exact: \"\(version)\"),"
 
         case .branch(let branch):
-            return "        .package(url: \"\(url)\", branch: \"\(branch)\"),"
+            return "        .package(url: \"\(url.value)\", branch: \"\(branch)\"),"
 
         case .revision(let revision):
-            return "        .package(url: \"\(url)\", revision: \"\(revision)\"),"
+            return "        .package(url: \"\(url.value)\", revision: \"\(revision)\"),"
         }
     }
 
@@ -228,21 +228,19 @@ extension Manifest.Executable.Materializer {
 
     @usableFromInline
     internal static func resolve(
-        _ consumerPath: Swift.String,
+        _ consumer: File.Path,
         relativeTo root: Swift.String
     ) throws(Manifest.Executable.Error) -> Swift.String {
-        if consumerPath.isEmpty || consumerPath == "." {
+        if consumer.string == "." {
             return root
         }
-        let consumer: File.Path
         let base: File.Path
         do throws(Path::Path.Error) {
-            consumer = try File.Path(consumerPath)
             base = try File.Path(root)
         } catch {
             throw .materializationFailed(
                 reason:
-                    "invalid SwiftPM path-form dep `\(consumerPath)` (relative to `\(root)`): \(error)"
+                    "invalid SwiftPM path-form dep `\(consumer.string)` (relative to `\(root)`): \(error)"
             )
         }
         let joined: Swift.String = base.appending(consumer).string

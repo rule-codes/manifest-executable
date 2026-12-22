@@ -22,6 +22,7 @@ let package = Package(
         .package(url: "https://github.com/rule-codes/uri", branch: "main"),
         .package(url: "https://github.com/rule-codes/ietf-rfc-3986", branch: "main"),
         .package(url: "https://github.com/rule-codes/file-system", branch: "main"),
+        .package(url: "https://github.com/rule-codes/git", branch: "main"),
         .package(url: "https://github.com/rule-codes/process", branch: "main"),
     ],
     targets: [
@@ -39,6 +40,7 @@ let package = Package(
         .testTarget(
             name: "Manifest Executable Tests",
             dependencies: [
+                .product(name: "Git", package: "git"),
                 .target(name: "Manifest Executable"),
                 .product(name: "Package Manager Model", package: "package-manager"),
                 .product(name: "Path", package: "path"),
