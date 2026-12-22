@@ -56,3 +56,6 @@ extension Manifest.Executable {
         }
     }
 }
+
+extension Manifest.Executable.Configuration: Swift.Equatable {}
+extension Manifest.Executable.Configuration: Swift.Hashable {}
