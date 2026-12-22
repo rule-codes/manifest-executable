@@ -40,7 +40,6 @@ let package = Package(
             name: "Manifest Executable Tests",
             dependencies: [
                 .target(name: "Manifest Executable"),
-                .product(name: "File System", package: "file-system"),
                 .product(name: "Package Manager Model", package: "package-manager"),
                 .product(name: "Path", package: "path"),
                 .product(name: "IETF RFC 3986", package: "ietf-rfc-3986"),
