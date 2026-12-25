@@ -24,6 +24,7 @@ let package = Package(
         .package(url: "https://github.com/rule-codes/file-system", branch: "main"),
         .package(url: "https://github.com/rule-codes/git", branch: "main"),
         .package(url: "https://github.com/rule-codes/process", branch: "main"),
+        .package(url: "https://github.com/rule-codes/product", branch: "main", traits: ["Macro"]),
     ],
     targets: [
         .target(
@@ -35,6 +36,7 @@ let package = Package(
                 .product(name: "URI", package: "uri"),
                 .product(name: "File System", package: "file-system"),
                 .product(name: "Process", package: "process"),
+                .product(name: "Product Macro", package: "product"),
             ]
         ),
         .testTarget(

@@ -2,9 +2,11 @@ public import File_System
 public import Manifest
 public import Package
 public import Package_Manager_Model
+import Product_Macro
 
 extension Manifest.Executable {
 
+    @Memberwise
     public struct Configuration: Swift.Sendable {
 
         public let root: File.Path
@@ -21,39 +23,16 @@ extension Manifest.Executable {
 
         public let swiftLanguageModes: [Swift.String]
 
+        @Default(nil)
         public let ecosystemSettings: [Swift.String]?
 
+        @Default([])
         public let arguments: [Swift.String]
 
+        @Default(nil)
         public let environment: [Swift.String: Swift.String]?
 
         public let toolsVersion: Version.Tools
-
-        public init(
-            root: File.Path,
-            source: File.Path,
-            evalRoot: File.Path,
-            name: Swift.String,
-            dependencies: [Package.Dependency],
-            platforms: [Swift.String],
-            swiftLanguageModes: [Swift.String],
-            ecosystemSettings: [Swift.String]? = nil,
-            arguments: [Swift.String] = [],
-            environment: [Swift.String: Swift.String]? = nil,
-            toolsVersion: Version.Tools
-        ) {
-            self.root = root
-            self.source = source
-            self.evalRoot = evalRoot
-            self.name = name
-            self.dependencies = dependencies
-            self.platforms = platforms
-            self.swiftLanguageModes = swiftLanguageModes
-            self.ecosystemSettings = ecosystemSettings
-            self.arguments = arguments
-            self.environment = environment
-            self.toolsVersion = toolsVersion
-        }
     }
 }
 
