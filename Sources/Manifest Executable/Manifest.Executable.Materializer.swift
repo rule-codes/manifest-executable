@@ -216,7 +216,7 @@ extension Manifest.Executable.Materializer {
         guard let relative: File.Path = evalRoot.relative(to: consumerPackageRoot), relative.string != "." else {
             return "."
         }
-        return relative.components.map { _ in ".." }.joined(separator: "/")
+        return Swift.Array(repeating: "..", count: relative.components.count).joined(separator: "/")
     }
 
     @usableFromInline
