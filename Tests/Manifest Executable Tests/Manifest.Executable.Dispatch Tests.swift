@@ -46,7 +46,7 @@ import Testing
             }
         }
 
-        @Test
+        @Test(.timeLimit(.minutes(1)))
         func `the manifest and the consumer's source are written into the evaluation root`() throws {
             let source = "print(\"é\")\n"
             try File.Directory.temporary { folder in
