@@ -43,6 +43,7 @@ let package = Package(
             name: "Manifest Executable Tests",
             dependencies: [
                 .product(name: "File System", package: "file-system"),
+                .product(name: "File System Test Support", package: "file-system"),
                 .product(name: "Process", package: "process"),
                 .product(name: "Git", package: "git"),
                 .target(name: "Manifest Executable"),

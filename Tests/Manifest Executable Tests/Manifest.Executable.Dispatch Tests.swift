@@ -1,4 +1,5 @@
 import File_System
+import File_System_Test_Support
 import Package_Manager_Model
 import Testing
 
@@ -48,15 +49,18 @@ import Testing
         @Test
         func `the manifest and the consumer's source are written into the evaluation root`() throws {
             let source = "print(\"é\")\n"
-            let configuration = try Self.consumer("materialized", source: source)
+            try File.Directory.temporary { folder in
+                let configuration = Self.configuration(root: folder.path, evalRoot: folder.path / "eval")
+                try File(configuration.source).write.atomic(source)
 
-            try Manifest.Executable.Materializer.materialize(configuration: configuration)
+                try Manifest.Executable.Materializer.materialize(configuration: configuration)
 
-            let manifest = try File(configuration.evalRoot / "Package.swift").read.bytes()
-            let expected = try Manifest.Executable.Materializer.renderPackageSwift(configuration: configuration)
-            #expect(manifest.map(\.bitPattern) == Array(expected.utf8))
-            let main = try File(configuration.evalRoot / "Sources" / "Consumer" / "main.swift").read.bytes()
-            #expect(main.map(\.bitPattern) == Array(source.utf8))
+                let manifest = try File(configuration.evalRoot / "Package.swift").read.bytes()
+                let expected = try Manifest.Executable.Materializer.renderPackageSwift(configuration: configuration)
+                #expect(manifest.map(\.bitPattern) == Array(expected.utf8))
+                let main = try File(configuration.evalRoot / "Sources" / "Consumer" / "main.swift").read.bytes()
+                #expect(main.map(\.bitPattern) == Array(source.utf8))
+            }
         }
 
         @Test
