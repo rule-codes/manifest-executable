@@ -76,19 +76,20 @@ extension Manifest.Executable.Materializer {
         ])
 
         for dep in configuration.dependencies {
+            let traits: Swift.String = Self.render(traits: dep.traits)
             switch dep.source {
             case .path(let path):
                 let resolvedPath: Swift.String = try Self.resolve(
                     path,
                     relativeTo: evalRelativeToConsumer
                 )
-                lines.append("        .package(path: \"\(resolvedPath)\"),")
+                lines.append("        .package(path: \"\(resolvedPath)\"\(traits)),")
 
             case .url(let url, let requirement):
-                lines.append(try Self.render(url: url, requirement: requirement))
+                lines.append(try Self.render(url: url, requirement: requirement) + "\(traits)),")
 
             case .registry(let identity, let requirement):
-                lines.append(try Self.render(registry: identity, requirement: requirement))
+                lines.append(try Self.render(registry: identity, requirement: requirement) + "\(traits)),")
             }
         }
 
@@ -136,32 +137,36 @@ extension Manifest.Executable.Materializer {
         return lines.joined(separator: "\n")
     }
 
+    fileprivate static func render(traits: [Swift.String]) -> Swift.String {
+        traits.isEmpty ? "" : ", traits: [" + traits.map { "\"\($0)\"" }.joined(separator: ", ") + "]"
+    }
+
     fileprivate static func render(
         url: URI,
         requirement: Package.Requirement
     ) throws(Manifest.Executable.Error) -> Swift.String {
         switch requirement {
         case .from(let version):
-            return "        .package(url: \"\(url.value)\", from: \"\(version)\"),"
+            return "        .package(url: \"\(url.value)\", from: \"\(version)\""
 
         case .upToNextMajor(from: let version):
-            return "        .package(url: \"\(url.value)\", .upToNextMajor(from: \"\(version)\")),"
+            return "        .package(url: \"\(url.value)\", .upToNextMajor(from: \"\(version)\")"
 
         case .upToNextMinor(from: let version):
-            return "        .package(url: \"\(url.value)\", .upToNextMinor(from: \"\(version)\")),"
+            return "        .package(url: \"\(url.value)\", .upToNextMinor(from: \"\(version)\")"
 
         case .range(let range):
             let bounds: Swift.String = try Self.rangeLiteral(range, of: url.value)
-            return "        .package(url: \"\(url.value)\", \(bounds)),"
+            return "        .package(url: \"\(url.value)\", \(bounds)"
 
         case .exact(let version):
-            return "        .package(url: \"\(url.value)\", exact: \"\(version)\"),"
+            return "        .package(url: \"\(url.value)\", exact: \"\(version)\""
 
         case .branch(let branch):
-            return "        .package(url: \"\(url.value)\", branch: \"\(branch)\"),"
+            return "        .package(url: \"\(url.value)\", branch: \"\(branch)\""
 
         case .revision(let revision):
-            return "        .package(url: \"\(url.value)\", revision: \"\(revision)\"),"
+            return "        .package(url: \"\(url.value)\", revision: \"\(revision)\""
         }
     }
 
@@ -172,20 +177,20 @@ extension Manifest.Executable.Materializer {
         let id: Swift.String = "\(identity.scope).\(identity.name)"
         switch requirement {
         case .from(let version):
-            return "        .package(id: \"\(id)\", from: \"\(version)\"),"
+            return "        .package(id: \"\(id)\", from: \"\(version)\""
 
         case .upToNextMajor(from: let version):
-            return "        .package(id: \"\(id)\", .upToNextMajor(from: \"\(version)\")),"
+            return "        .package(id: \"\(id)\", .upToNextMajor(from: \"\(version)\")"
 
         case .upToNextMinor(from: let version):
-            return "        .package(id: \"\(id)\", .upToNextMinor(from: \"\(version)\")),"
+            return "        .package(id: \"\(id)\", .upToNextMinor(from: \"\(version)\")"
 
         case .range(let range):
             let bounds: Swift.String = try Self.rangeLiteral(range, of: id)
-            return "        .package(id: \"\(id)\", \(bounds)),"
+            return "        .package(id: \"\(id)\", \(bounds)"
 
         case .exact(let version):
-            return "        .package(id: \"\(id)\", exact: \"\(version)\"),"
+            return "        .package(id: \"\(id)\", exact: \"\(version)\""
 
         case .branch, .revision:
             throw .materializationFailed(

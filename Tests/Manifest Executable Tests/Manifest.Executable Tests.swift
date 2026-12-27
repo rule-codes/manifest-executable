@@ -464,3 +464,37 @@ extension `Manifest.Executable Tests`.Test {
         }
     }
 }
+
+extension `Manifest.Executable Tests`.Test.`Render Package Swift` {
+    @Test
+    func `the traits of a dependency stand in its declaration`() throws {
+        let configuration = Manifest.Executable.Configuration(
+            root: File.Path("/tmp/swift-foo"),
+            source: File.Path("/tmp/swift-foo/Lint.swift"),
+            evalRoot: File.Path("/tmp/swift-foo/.swift-lint/eval"),
+            name: "Lint",
+            dependencies: [
+                Package.Dependency(
+                    source: .path(try Path::Path(validating: "/work/lint")),
+                    name: "lint",
+                    products: ["Linter"],
+                    traits: ["Runner", "Rule"]
+                ),
+                Package.Dependency(
+                    source: .url(try IETF.RFC.`3986`.URI("https://github.com/rule-codes/lint"), branch: "main"),
+                    name: "lint",
+                    products: ["Linter"],
+                    traits: ["Runner"]
+                ),
+            ],
+            platforms: [".macOS(.v27)"],
+            swiftLanguageModes: [".v6"],
+            toolsVersion: Version.Tools(major: 6, minor: 4)
+        )
+        let rendered: Swift.String = try Manifest.Executable.Materializer.renderPackageSwift(
+            configuration: configuration
+        )
+        #expect(rendered.contains(", traits: [\"Runner\", \"Rule\"]),"))
+        #expect(rendered.contains(".package(url: \"https://github.com/rule-codes/lint\", branch: \"main\", traits: [\"Runner\"]),"))
+    }
+}
