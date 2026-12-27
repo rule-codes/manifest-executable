@@ -34,10 +34,13 @@ extension Manifest.Executable {
                 description: "\(error)"
             )
         }
+        return Self.code(of: status)
+    }
+
+    static func code(of status: Process.Status) -> Swift.Int32 {
         switch status {
-        case .exited(let code): return code
-        case .signaled(let s): return -s
-        case .stopped(let s): return -s
+        case .exited(let code): code
+        case .signaled(let signal), .stopped(let signal): 0 &- signal
         }
     }
 }

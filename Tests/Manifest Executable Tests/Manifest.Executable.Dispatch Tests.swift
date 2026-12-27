@@ -46,6 +46,45 @@ import Testing
         }
 
         @Test
+        func `the manifest and the consumer's source are written into the evaluation root`() throws {
+            let source = "print(\"é\")\n"
+            let configuration = try Self.consumer("materialized", source: source)
+
+            try Manifest.Executable.Materializer.materialize(configuration: configuration)
+
+            let manifest = try File(configuration.evalRoot / "Package.swift").read.bytes()
+            let expected = try Manifest.Executable.Materializer.renderPackageSwift(configuration: configuration)
+            #expect(manifest.map(\.bitPattern) == Array(expected.utf8))
+            let main = try File(configuration.evalRoot / "Sources" / "Consumer" / "main.swift").read.bytes()
+            #expect(main.map(\.bitPattern) == Array(source.utf8))
+        }
+
+        @Test
+        func `dispatch runs nothing for a consumer that cannot be written`() throws {
+            let configuration = try Self.consumer("no-source-to-run", source: nil)
+
+            #expect {
+                try Manifest.Executable.dispatch(configuration: configuration)
+            } throws: { error in
+                guard case Manifest.Executable.Error.readFailed(let path, _) = error else { return false }
+                return path == configuration.source
+            }
+        }
+
+        @Test
+        func `a program that the system does not start fails to be spawned`() throws {
+            let long = Swift.String(repeating: "a", count: 4_000_000)
+            let configuration = try Self.consumer("too-long", source: "", arguments: [long])
+
+            #expect {
+                try Manifest.Executable.dispatch(configuration: configuration)
+            } throws: { error in
+                guard case Manifest.Executable.Error.spawnFailed(let root, _) = error else { return false }
+                return root == configuration.root
+            }
+        }
+
+        @Test
         func `an evaluation root that is a file fails to be made`() throws {
             let consumer = try Self.consumer("root-is-a-file", source: "")
             let configuration = Self.configuration(root: consumer.root, evalRoot: consumer.source)

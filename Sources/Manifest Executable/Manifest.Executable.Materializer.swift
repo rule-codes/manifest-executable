@@ -213,17 +213,10 @@ extension Manifest.Executable.Materializer {
         from evalRoot: File.Path,
         to consumerPackageRoot: File.Path
     ) -> Swift.String {
-        guard let relative: File.Path = evalRoot.relative(to: consumerPackageRoot) else {
+        guard let relative: File.Path = evalRoot.relative(to: consumerPackageRoot), relative.string != "." else {
             return "."
         }
-        if relative.string == "." {
-            return "."
-        }
-        let depth: Swift.Int = relative.components.count
-        if depth == 0 {
-            return "."
-        }
-        return Swift.Array(repeating: "..", count: depth).joined(separator: "/")
+        return relative.components.map { _ in ".." }.joined(separator: "/")
     }
 
     @usableFromInline
@@ -277,17 +270,10 @@ extension Manifest.Executable.Materializer {
         at path: File.Path
     ) throws(Manifest.Executable.Error) -> Swift.String {
         let bytes: [Byte]
-        do throws(Either<File.System.Read.Full.Error, Never>) {
-            bytes = try File(path).read.full { (span: Swift.Span<Byte>) -> [Byte] in
-                var array: [Byte] = []
-                array.reserveCapacity(span.count)
-                for i in (0..<span.count) {
-                    array.append(span[i])
-                }
-                return array
-            }
+        do throws(File.System.Read.Full.Error) {
+            bytes = try File(path).read.bytes()
         } catch {
-            throw .readFailed(path: path, description: "\(error.value)")
+            throw .readFailed(path: path, description: "\(error)")
         }
         return Swift.String(decoding: bytes, as: UTF8.self)
     }
