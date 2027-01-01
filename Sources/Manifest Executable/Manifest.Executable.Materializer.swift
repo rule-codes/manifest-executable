@@ -2,6 +2,7 @@ internal import File_System
 public import Manifest
 internal import Package
 internal import Package_Manager_Model
+internal import Package_Registry
 internal import URI
 
 extension Manifest.Executable {
@@ -171,10 +172,10 @@ extension Manifest.Executable.Materializer {
     }
 
     fileprivate static func render(
-        registry identity: Package.Identity,
+        registry identity: Package.Registry.Identifier,
         requirement: Package.Requirement
     ) throws(Manifest.Executable.Error) -> Swift.String {
-        let id: Swift.String = "\(identity.scope).\(identity.name)"
+        let id: Swift.String = "\(identity)"
         switch requirement {
         case .from(let version):
             return "        .package(id: \"\(id)\", from: \"\(version)\""

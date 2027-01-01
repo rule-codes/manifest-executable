@@ -1,6 +1,7 @@
 import Git
 import IETF_RFC_3986
 import Package_Manager_Model
+import Package_Registry
 import Path
 import Process
 import Testing
@@ -218,9 +219,9 @@ extension `Manifest.Executable Tests`.Test.`Render Package Swift` {
 
 extension `Manifest.Executable Tests`.Test.`Render Package Swift` {
     @Test
-    func `registry dep pinned to a branch fails materialization`() {
+    func `registry dep pinned to a branch fails materialization`() throws {
         let configuration = Self.makeConfiguration(
-            source: .registry(Package.Identity(scope: "example", name: "lib"), .branch("main"))
+            source: .registry(try Package.Registry.Identifier("example.lib"), .branch("main"))
         )
         #expect {
             try Manifest.Executable.Materializer.renderPackageSwift(configuration: configuration)
@@ -233,7 +234,7 @@ extension `Manifest.Executable Tests`.Test.`Render Package Swift` {
     @Test
     func `registry dep pinned to a revision fails materialization`() throws {
         let configuration = Self.makeConfiguration(
-            source: .registry(Package.Identity(scope: "example", name: "lib"), .revision(try Git.Object.ID("abc1230000000000000000000000000000000000")))
+            source: .registry(try Package.Registry.Identifier("example.lib"), .revision(try Git.Object.ID("abc1230000000000000000000000000000000000")))
         )
         #expect {
             try Manifest.Executable.Materializer.renderPackageSwift(configuration: configuration)
@@ -324,7 +325,7 @@ extension `Manifest.Executable Tests`.Test.`Render Package Swift` {
         for (requirement, text) in Self.requirements {
             let address = try Self.rendered(.url(url, requirement))
             #expect(address.contains("\n        .package(url: \"https://example.com/lib.git\", \(text)),\n"))
-            let registry = try Self.rendered(.registry(Package.Identity(scope: "example", name: "lib"), requirement))
+            let registry = try Self.rendered(.registry(try Package.Registry.Identifier("example.lib"), requirement))
             #expect(registry.contains("\n        .package(id: \"example.lib\", \(text)),\n"))
         }
         let branch = try Self.rendered(.url(url, .branch("main")))
