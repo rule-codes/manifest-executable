@@ -1,6 +1,7 @@
 import File_System
 import File_System_Test_Support
 import Package_Manager_Model
+import Standard_Library_Extensions_Test_Support
 import Testing
 
 @testable import Manifest_Executable
@@ -12,7 +13,7 @@ import Testing
     }
 
     extension `Manifest.Executable Tests`.Test.`Dispatch` {
-        @Test(.timeLimit(.minutes(10)))
+        @Test(.hang)
         func `dispatch builds the consumer's source, hands it the arguments and returns its exit status`() throws {
             let configuration = try Self.consumer(
                 "exit-status",
@@ -46,7 +47,7 @@ import Testing
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test(.hang)
         func `the manifest and the consumer's source are written into the evaluation root`() throws {
             let source = "print(\"é\")\n"
             try File.Directory.temporary { folder in
